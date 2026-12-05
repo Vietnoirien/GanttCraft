@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   verify:
-    if: ${{ github.event_name == 'workflow_dispatch' || !github.event.release.prerelease }}
+    if: ${{ github.actor_id == '148948293' && github.triggering_actor == 'Vietnoirien' && (github.event_name == 'workflow_dispatch' || !github.event.release.prerelease) }}
     runs-on: ubuntu-latest
     env:
       RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
@@ -61,6 +61,7 @@ jobs:
           if-no-files-found: error
 
   publish:
+    if: ${{ github.actor_id == '148948293' && github.triggering_actor == 'Vietnoirien' }}
     needs: verify
     runs-on: ubuntu-latest
     permissions:
